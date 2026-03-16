@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sous le Chateau | Chambres d'hôtes en Dordogne</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'chateau-dark': '#1a2e20',
+                        'chateau-green': '#2C3E2D',
+                        'chateau-light': '#FAF6F0',
+                        'chateau-gold': '#c2a878',
+                        'chateau-stone': '#e8e2d5'
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Lato', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body.lang-fr .en { display: none !important; }
+        body.lang-en .fr { display: none !important; }
+        
+        .smooth-scroll { scroll-behavior: smooth; }
+        
+        .boutique-shadow {
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .booking-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #c2a878;
+            background-color: transparent;
+            font-family: 'Lato', sans-serif;
+            color: #1a2e20;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .booking-input:focus {
+            box-shadow: 0 0 0 2px rgba(194, 168, 120, 0.4);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF6F0; }
+        ::-webkit-scrollbar-thumb { background: #c2a878; }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="lang-fr bg-chateau-light text-chateau-dark font-sans smooth-scroll antialiased selection:bg-chateau-gold selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-chateau-light/90 backdrop-blur-md border-b border-chateau-stone transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center gap-4">
+                    <h1 class="font-serif text-2xl md:text-3xl tracking-wider text-chateau-green uppercase">
+                        Sous le Chateau
+                    </h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#accueil" class="text-sm tracking-widest uppercase hover:text-chateau-gold transition-colors">
+                        <span class="fr">Accueil</span><span class="en">Home</span>
+                    </a>
+                    <a href="#suites" class="text-sm tracking-widest uppercase hover:text-chateau-gold transition-colors">
+                        <span class="fr">Nos Suites</span><span class="en">Our Suites</span>
+                    </a>
+                    <a href="#experience" class="text-sm tracking-widest uppercase hover:text-chateau-gold transition-colors">
+                        <span class="fr">L'Expérience</span><span class="en">The Experience</span>
+                    </a>
+                    <a href="#booking" class="bg-chateau-green text-chateau-light px-6 py-3 text-sm tracking-widest uppercase hover:bg-chateau-dark transition-colors">
+                        <span class="fr">Réserver</span><span class="en">Book Now</span>
+                    </a>
+                    
+                    <!-- Language Toggle -->
+                    <button onclick="toggleLanguage()" class="flex items-center gap-2 border border-chateau-green px-3 py-1 rounded hover:bg-chateau-green hover:text-chateau-light transition-colors text-sm font-bold">
+                        <span class="fr">EN</span><span class="en">FR</span>
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button onclick="toggleLanguage()" class="border border-chateau-green px-2 py-1 text-xs font-bold">
+                        <span class="fr">EN</span><span class="en">FR</span>
+                    </button>
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-chateau-green">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-chateau-light border-b border-chateau-stone">
+            <div class="px-2 pt-2 pb-6 space-y-1 sm:px-3 text-center">
+                <a href="#accueil" class="block px-3 py-2 text-base tracking-widest uppercase"><span class="fr">Accueil</span><span class="en">Home</span></a>
+                <a href="#suites" class="block px-3 py-2 text-base tracking-widest uppercase"><span class="fr">Nos Suites</span><span class="en">Our Suites</span></a>
+                <a href="#experience" class="block px-3 py-2 text-base tracking-widest uppercase"><span class="fr">L'Expérience</span><span class="en">The Experience</span></a>
+                <a href="#booking" class="block px-3 py-2 text-base tracking-widest uppercase text-chateau-gold"><span class="fr">Réserver</span><span class="en">Book Now</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Typographic & Elegant) -->
+    <header id="accueil" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-chateau-green text-chateau-light overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at center, #c2a878 0%, transparent 100%);"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center fade-in">
+            <p class="text-sm md:text-base tracking-[0.3em] uppercase mb-6 text-chateau-gold">
+                <span class="fr">Jumilhac le Grand, Dordogne</span>
+                <span class="en">Jumilhac le Grand, Dordogne</span>
+            </p>
+            <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl mb-8 leading-tight">
+                <span class="fr">Un Refuge<br><span class="italic text-chateau-gold">Paisible</span> au Bord de l'Eau</span>
+                <span class="en">A Peaceful<br><span class="italic text-chateau-gold">Riverside</span> Retreat</span>
+            </h2>
+            <p class="max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed mb-12 text-chateau-stone">
+                <span class="fr">Bienvenue dans nos chambres d'hôtes de charme au cœur du parc naturel régional Périgord-Limousin, nichées au pied d'un château de conte de fées.</span>
+                <span class="en">Welcome to our boutique bed and breakfast in the heart of the Périgord-Limousin Natural Regional Park, nestling below a fairytale château.</span>
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="#booking" class="bg-chateau-gold text-chateau-dark px-8 py-4 tracking-widest uppercase text-sm hover:bg-white transition-colors duration-300">
+                    <span class="fr">Réservez votre séjour</span>
+                    <span class="en">Reserve your stay</span>
+                </a>
+                <div class="flex items-center gap-3">
+                    <img src="https://img1.wsimg.com/isteam/ip/2b6c4dc6-f90e-4c90-bb59-b7b24e552369/Digital-Award-TRA-2025.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:400,cg:true" alt="Travel Award 2025" class="h-16 w-auto object-contain bg-white rounded-full p-1">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Suites Section -->
+    <section id="suites" class="py-24 bg-chateau-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="font-serif text-4xl md:text-5xl text-chateau-green mb-4">
+                    <span class="fr">Nos Suites</span>
+                    <span class="en">Our Suites</span>
+                </h3>
+                <div class="h-px w-24 bg-chateau-gold mx-auto"></div>
+                <p class="mt-6 text-gray-600 max-w-2xl mx-auto">
+                    <span class="fr">Nos magnifiques suites mélangent de façon sympathique le confort moderne et le charme traditionnel. Wi-Fi gratuit, lits king size, douches de forêt tropicale et bien plus.</span>
+                    <span class="en">Our beautiful boutique suites sympathetically mix modern convenience with traditional charm. Free Wi-Fi, king size beds, rainforest showers and lots more.</span>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                
+                <!-- Suite 1: Louise -->
+                <div class="group boutique-shadow bg-white rounded-sm overflow-hidden flex flex-col">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://img1.wsimg.com/isteam/ip/2b6c4dc6-f90e-4c90-bb59-b7b24e552369/IMG_7959.jpeg/:/cr=t:0%25,l:12.5%25,w:75%25,h:100%25/rs=w:365,h:365,cg:true" alt="Louise Suite" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-chateau-green text-chateau-gold px-4 py-2 text-sm tracking-wider uppercase">
+                            115 € <span class="fr">/ nuit</span><span class="en">/ night</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h4 class="font-serif text-2xl text-chateau-green mb-2">Louise Suite</h4>
+                        <p class="text-sm tracking-widest text-chateau-gold uppercase mb-6">
+                            <span class="fr">Pour 2 personnes</span><span class="en">Sleeps 2 people</span>
+                        </p>
+                        <p class="text-gray-600 font-light leading-relaxed mb-6 flex-grow">
+                            <span class="fr">Chambre spacieuse avec lit king-size, dressing séparé avec vue sur la rivière, et salle d'eau avec douche rainforest. Machine à café, thé, TV intelligente et USB. Petit-déjeuner inclus.</span>
+                            <span class="en">Spacious bedroom with king size bed, separate dressing room with river views, and shower room with rainforest shower. Coffee machine, tea, Smart TV and USB point. Breakfast included.</span>
+                        </p>
+                        <button onclick="prefillBooking('Louise Suite')" class="text-left text-chateau-green font-bold tracking-widest uppercase text-sm border-b border-chateau-gold inline-block w-max hover:text-chateau-gold transition-colors pb-1">
+                            <span class="fr">Réserver cette suite</span><span class="en">Book this suite</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Suite 2: Marquis Lodge -->
+                <div class="group boutique-shadow bg-white rounded-sm overflow-hidden flex flex-col">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://img1.wsimg.com/isteam/ip/2b6c4dc6-f90e-4c90-bb59-b7b24e552369/PXL_20250223_095814460.jpeg/:/cr=t:0%25,l:12.5%25,w:75%25,h:100%25/rs=w:365,h:365,cg:true" alt="Marquis Lodge" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-chateau-green text-chateau-gold px-4 py-2 text-sm tracking-wider uppercase">
+                            125 € <span class="fr">/ nuit</span><span class="en">/ night</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h4 class="font-serif text-2xl text-chateau-green mb-2">Marquis Lodge</h4>
+                        <p class="text-sm tracking-widest text-chateau-gold uppercase mb-6">
+                            <span class="fr">Pour 2 personnes</span><span class="en">Sleeps 2 people</span>
+                        </p>
+                        <p class="text-gray-600 font-light leading-relaxed mb-6 flex-grow">
+                            <span class="fr">Salon au rez-de-chaussée avec machine à café et TV. Salle de bain avec vue sur la rivière, douche à effet pluie et baignoire sur pieds. Grande chambre à l'étage avec lit king size. Petit-déjeuner inclus.</span>
+                            <span class="en">Ground floor lounge with coffee machine and TV. Full bathroom with river views, rainforest shower and free-standing bath. Large upstairs bedroom with king size bed. Breakfast included.</span>
+                        </p>
+                        <button onclick="prefillBooking('Marquis Lodge')" class="text-left text-chateau-green font-bold tracking-widest uppercase text-sm border-b border-chateau-gold inline-block w-max hover:text-chateau-gold transition-colors pb-1">
+                            <span class="fr">Réserver cette suite</span><span class="en">Book this suite</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Suite 3: Marquis Lodge Plus -->
+                <div class="group boutique-shadow bg-white rounded-sm overflow-hidden flex flex-col">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://img1.wsimg.com/isteam/ip/2b6c4dc6-f90e-4c90-bb59-b7b24e552369/PXL_20230218_150209588~2.JPG/:/cr=t:12.5%25,l:0%25,w:100%25,h:75%25/rs=w:365,h:365,cg:true" alt="Marquis Lodge Plus" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-chateau-green text-chateau-gold px-4 py-2 text-sm tracking-wider uppercase">
+                            250 € <span class="fr">/ nuit</span><span class="en">/ night</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h4 class="font-serif text-2xl text-chateau-green mb-2">Marquis Lodge Plus</h4>
+                        <p class="text-sm tracking-widest text-chateau-gold uppercase mb-6">
+                            <span class="fr">Pour 4 personnes</span><span class="en">Sleeps 4 people</span>
+                        </p>
+                        <p class="text-gray-600 font-light leading-relaxed mb-6 flex-grow">
+                            <span class="fr">Salon au rez-de-chaussée, salle de bain complète avec vue sur la rivière (douche et baignoire sur pieds). Deux grandes chambres doubles à l'étage avec lits king size et une 2ème salle de bain. Petit-déjeuner inclus.</span>
+                            <span class="en">Ground floor lounge, full bathroom with river views (rainforest shower and bath). Two large upstairs double bedrooms with king size beds and one further bathroom. Breakfast included.</span>
+                        </p>
+                        <button onclick="prefillBooking('Marquis Lodge Plus')" class="text-left text-chateau-green font-bold tracking-widest uppercase text-sm border-b border-chateau-gold inline-block w-max hover:text-chateau-gold transition-colors pb-1">
+                            <span class="fr">Réserver cette suite</span><span class="en">Book this suite</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Suite 4: Odet Cottage -->
+                <div class="group boutique-shadow bg-white rounded-sm overflow-hidden flex flex-col">
+                    <div class="relative overflow-hidden aspect-[4/3]">
+                        <img src="https://img1.wsimg.com/isteam/ip/2b6c4dc6-f90e-4c90-bb59-b7b24e552369/PXL_20250221_101202946.jpeg/:/cr=t:0%25,l:12.5%25,w:75%25,h:100%25/rs=w:365,h:365,cg:true" alt="Odet Cottage" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-chateau-green text-chateau-gold px-4 py-2 text-sm tracking-wider uppercase">
+                            115 € <span class="fr">/ nuit</span><span class="en">/ night</span>
+                        </div>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col">
+                        <h4 class="font-serif text-2xl text-chateau-green mb-2">Odet Cottage</h4>
+                        <p class="text-sm tracking-widest text-chateau-gold uppercase mb-6">
+                            <span class="fr">Pour 2 personnes</span><span class="en">Sleeps 2 people</span>
+                        </p>
+                        <p class="text-gray-600 font-light leading-relaxed mb-6 flex-grow">
+                            <span class="fr">Grande chambre en pierres apparentes avec lit king size, vue sur la rivière. Salle de douche séparée avec une douche de forêt tropicale. TV intelligente, machine à café. Petit-déjeuner inclus.</span>
+                            <span class="en">Large bedroom with exposed stone walls, king size bed, river views. Separate shower room with rainforest shower. Smart TV, coffee machine. Breakfast included.</span>
+                        </p>
+                        <button onclick="prefillBooking('Odet Cottage')" class="text-left text-chateau-green font-bold tracking-widest uppercase text-sm border-b border-chateau-gold inline-block w-max hover:text-chateau-gold transition-colors pb-1">
+                            <span class="fr">Réserver cette suite</span><span class="en">Book this suite</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- The Experience (Breakfast & Garden) -->
+    <section id="experience" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- Text Content -->
+                <div class="space-y-12">
+                    <div>
+                        <h3 class="font-serif text-3xl md:text-4xl text-chateau-green mb-6">
+                            <span class="fr">Notre Petit-déjeuner</span>
+                            <span class="en">Our Breakfast</span>
+                        </h3>
+                        <p class="text-gray-600 font-light leading-relaxed">
+                            <span class="fr">Prenez votre petit-déjeuner dans notre charmante salle à manger de style château ou dans notre jardin au bord de la rivière. Un petit-déjeuner continental frais comprenant des céréales, des fromages, des œufs, du pain et des viennoiseries de la boulangerie du village, des pots de granola faits maison, des fruits, du jus d'orange, du café fraîchement préparé, du thé et du chocolat chaud.</span>
+                            <span class="en">Enjoy breakfast in our charming chateau-style dining room or in our riverside garden. A fresh continental breakfast including cereals, cheeses, eggs, bread and pastries from the village bakery, homemade granola pots, fruit, orange juice, freshly brewed coffee, tea and hot chocolate.</span>
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-serif text-3xl md:text-4xl text-chateau-green mb-6">
+                            <span class="fr">Nos Jardins</span>
+                            <span class="en">Our Gardens</span>
+                        </h3>
+                        <p class="text-gray-600 font-light leading-relaxed">
+                            <span class="fr">Nos chambres d'hôtes sont situées dans un jardin paysager unique qui borde les rives de la magnifique rivière L'Isle. Les sentiers de la rivière et de la forêt nous entourent et nous offrent une vue imprenable sur l'imposant château de conte de fées de Jumilhac le Grand.</span>
+                            <span class="en">Our property is set in its own unique landscaped park-style garden bordering the banks of the beautiful River L'Isle. River and forest trails are all around us with stunning views across to the imposing fairytale château of Jumilhac le Grand.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Decorative Element / Quote -->
+                <div class="bg-chateau-stone/30 p-12 md:p-16 text-center border border-chateau-gold/30 boutique-shadow">
+                    <svg class="w-12 h-12 mx-auto text-chateau-gold mb-6 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                    </svg>
+                    <p class="font-serif text-2xl md:text-3xl text-chateau-green leading-snug italic">
+                        <span class="fr">"Une pause spéciale loin de tout, au cœur du Périgord-Limousin."</span>
+                        <span class="en">"A special break away from it all, in the heart of Périgord-Limousin."</span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Module -->
+    <section id="booking" class="py-24 bg-chateau-green text-chateau-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="font-serif text-4xl md:text-5xl mb-4 text-white">
+                    <span class="fr">Réservez Votre Séjour</span>
+                    <span class="en">Book Your Stay</span>
+                </h3>
+                <p class="text-chateau-stone font-light">
+                    <span class="fr">Sélectionnez vos dates pour vérifier les disponibilités et les tarifs.</span>
+                    <span class="en">Select your dates to check availability and rates.</span>
+                </p>
+            </div>
+
+            <div class="bg-white p-8 md:p-10 shadow-2xl text-chateau-dark">
+                <form id="bookingForm" onsubmit="handleBooking(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <label class="block text-sm tracking-widest uppercase text-chateau-green font-bold mb-2">
+                                <span class="fr">Arrivée</span><span class="en">Check-in</span>
+                            </label>
+                            <input type="date" id="checkin" required class="booking-input" onchange="calculatePrice()">
+                        </div>
+                        <div>
+                            <label class="block text-sm tracking-widest uppercase text-chateau-green font-bold mb-2">
+                                <span class="fr">Départ</span><span class="en">Check-out</span>
+                            </label>
+                            <input type="date" id="checkout" required class="booking-input" onchange="calculatePrice()">
+                        </div>
+                        <div>
+                            <label class="block text-sm tracking-widest uppercase text-chateau-green font-bold mb-2">
+                                <span class="fr">Voyageurs</span><span class="en">Guests</span>
+                            </label>
+                            <select id="guests" class="booking-input" onchange="filterSuites()">
+                                <option value="1">1</option>
+                                <option value="2" selected>2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm tracking-widest uppercase text-chateau-green font-bold mb-2">
+                                <span class="fr">Suite</span><span class="en">Suite</span>
+                            </label>
+                            <select id="suiteSelect" required class="booking-input" onchange="calculatePrice()">
+                                <option value="" disabled selected><span class="fr">Choisir une suite...</span><span class="en">Choose a suite...</span></option>
+                                <option value="Louise Suite" data-price="115" data-max="2">Louise Suite (115€ / nuit)</option>
+                                <option value="Marquis Lodge" data-price="125" data-max="2">Marquis Lodge (125€ / nuit)</option>
+                                <option value="Odet Cottage" data-price="115" data-max="2">Odet Cottage (115€ / nuit)</option>
+                                <option value="Marquis Lodge Plus" data-price="250" data-max="4">Marquis Lodge Plus (250€ / nuit)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-chateau-stone pt-6 mb-8 flex justify-between items-center">
+                        <span class="font-serif text-2xl text-chateau-green">Total</span>
+                        <span class="font-serif text-3xl font-bold text-chateau-gold" id="totalPrice">0 €</span>
+                    </div>
+
+                    <button type="submit" class="w-full bg-chateau-gold text-white text-center py-4 text-sm tracking-widest uppercase font-bold hover:bg-chateau-green transition-colors duration-300">
+                        <span class="fr">Confirmer la demande</span>
+                        <span class="en">Confirm Request</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Confirmation -->
+    <div id="bookingModal" class="fixed inset-0 bg-chateau-dark/80 backdrop-blur-sm z-50 hidden flex items-center justify-center">
+        <div class="bg-white p-10 max-w-md w-full text-center shadow-2xl border-t-4 border-chateau-gold">
+            <h4 class="font-serif text-3xl text-chateau-green mb-4">
+                <span class="fr">Merci !</span><span class="en">Thank You!</span>
+            </h4>
+            <p class="text-gray-600 mb-8">
+                <span class="fr">Votre demande de réservation a été envoyée. Nous vous contacterons très prochainement au 06 30 11 98 00 pour confirmer.</span>
+                <span class="en">Your booking request has been sent. We will contact you shortly at 06 30 11 98 00 to confirm.</span>
+            </p>
+            <button onclick="closeModal()" class="bg-chateau-green text-white px-8 py-3 tracking-widest uppercase text-sm hover:bg-chateau-dark transition-colors">
+                <span class="fr">Fermer</span><span class="en">Close</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-chateau-dark text-chateau-stone py-16 border-t border-chateau-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            
+            <div>
+                <h4 class="font-serif text-2xl text-white mb-6">Sous le Chateau</h4>
+                <p class="font-light mb-2">24630 Jumilhac le Grand</p>
+                <p class="font-light mb-2">Dordogne, France</p>
+                <a href="tel:0630119800" class="text-chateau-gold hover:text-white transition-colors block mt-4 font-bold tracking-widest">
+                    06 30 11 98 00
+                </a>
+            </div>
+
+            <div class="flex flex-col items-center justify-center">
+                <img src="https://img1.wsimg.com/isteam/ip/2b6c4dc6-f90e-4c90-bb59-b7b24e552369/Digital-Award-TRA-2025.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:400,cg:true" alt="Award 2025" class="h-24 w-auto object-contain bg-white rounded-lg p-2 mb-4">
+            </div>
+
+            <div class="md:text-right">
+                <h4 class="font-serif text-xl text-white mb-6">
+                    <span class="fr">Suivez-nous</span><span class="en">Follow Us</span>
+                </h4>
+                <div class="flex justify-center md:justify-end gap-4 mb-8">
+                    <a href="https://www.facebook.com/profile.php?id=100093723158177" target="_blank" class="hover:text-chateau-gold transition-colors">Facebook</a>
+                    <span>|</span>
+                    <a href="https://www.instagram.com/sous_le_chateau_dordogne" target="_blank" class="hover:text-chateau-gold transition-colors">Instagram</a>
+                    <span>|</span>
+                    <a href="https://www.tiktok.com/@sous_le_chateau" target="_blank" class="hover:text-chateau-gold transition-colors">TikTok</a>
+                </div>
+            </div>
+
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-chateau-stone/20 text-center text-sm font-light opacity-60">
+            <p>Copyright © 2026 Sous le Chateau. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Language Toggle Logic
+        let currentLang = 'fr';
+        
+        function toggleLanguage() {
+            const body = document.body;
+            if (currentLang === 'fr') {
+                body.classList.remove('lang-fr');
+                body.classList.add('lang-en');
+                currentLang = 'en';
+                updateSelectLanguage('en');
+            } else {
+                body.classList.remove('lang-en');
+                body.classList.add('lang-fr');
+                currentLang = 'fr';
+                updateSelectLanguage('fr');
+            }
+        }
+
+        function updateSelectLanguage(lang) {
+            const select = document.getElementById('suiteSelect');
+            const defaultOption = select.options[0];
+            if (lang === 'en') {
+                defaultOption.text = "Choose a suite...";
+                Array.from(select.options).forEach((opt, idx) => {
+                    if (idx > 0) opt.text = opt.text.replace('/ nuit', '/ night');
+                });
+            } else {
+                defaultOption.text = "Choisir une suite...";
+                Array.from(select.options).forEach((opt, idx) => {
+                    if (idx > 0) opt.text = opt.text.replace('/ night', '/ nuit');
+                });
+            }
+        }
+
+        // Set minimum dates for booking
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkin').min = today;
+        document.getElementById('checkin').addEventListener('change', function() {
+            document.getElementById('checkout').min = this.value;
+        });
+
+        // Pre-fill booking from Suite cards
+        function prefillBooking(suiteName) {
+            const select = document.getElementById('suiteSelect');
+            select.value = suiteName;
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            calculatePrice();
+        }
+
+        // Filter suites based on guest count
+        function filterSuites() {
+            const guests = parseInt(document.getElementById('guests').value);
+            const select = document.getElementById('suiteSelect');
+            const options = select.options;
+            
+            for (let i = 1; i < options.length; i++) {
+                const maxGuests = parseInt(options[i].getAttribute('data-max'));
+                if (guests > maxGuests) {
+                    options[i].disabled = true;
+                    if (select.value === options[i].value) {
+                        select.value = "";
+                        calculatePrice();
+                    }
+                } else {
+                    options[i].disabled = false;
+                }
+            }
+        }
+
+        // Calculate Total Price
+        function calculatePrice() {
+            const checkin = new Date(document.getElementById('checkin').value);
+            const checkout = new Date(document.getElementById('checkout').value);
+            const suiteSelect = document.getElementById('suiteSelect');
+            const priceElement = document.getElementById('totalPrice');
+
+            if (checkin && checkout && checkout > checkin && suiteSelect.value) {
+                const diffTime = Math.abs(checkout - checkin);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                const selectedOption = suiteSelect.options[suiteSelect.selectedIndex];
+                const pricePerNight = parseInt(selectedOption.getAttribute('data-price'));
+                
+                const total = diffDays * pricePerNight;
+                priceElement.textContent = total + " €";
+            } else {
+                priceElement.textContent = "0 €";
+            }
+        }
+
+        // Handle Form Submission
+        function handleBooking(e) {
+            e.preventDefault();
+            document.getElementById('bookingModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.add('hidden');
+            document.getElementById('bookingForm').reset();
+            document.getElementById('totalPrice').textContent = "0 €";
+            filterSuites();
+        }
+    </script>
+</body>
+</html>
